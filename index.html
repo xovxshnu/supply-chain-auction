@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPPLY CHAIN AUCTION SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- Functional elements preserved -->
+<div id="flash"></div>
+<div id="phasebar"></div>
+<div id="ann"></div>
+<div id="result-ov">
+  <div id="ro-icon">✅</div>
+  <div id="ro-verdict">CORRECT!</div>
+  <div id="ro-money">+₹0</div>
+  <div id="ro-team"></div>
+</div>
+<!-- BETTING PHASE BANNER -->
+<div id="betting-phase-banner">
+  <div class="bpb-inner">
+    <div class="bpb-txt">⏳ BETTING IN PROGRESS — OPTIONS LOCKED</div>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- ══════════ INTRO / HERO SCREEN ══════════ -->
+  <div id="intro-screen" class="screen active">
+    <!-- LEFT: Hero Content -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">Season 1 · Live Event</div>
+      <div class="hero-title">SUPPLY CHAIN<br><span>AUCTION</span><br>SHOW</div>
+      <div class="hero-divider"></div>
+      <div class="hero-tagline">Strategize. Bid. Win.</div>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-lg" id="btn-join">▶ Join the Show</button>
+        <!-- Admin button removed for public security -->
+      </div>
+      <div class="live-b" style="width:fit-content;margin-top:4px"><div class="ldot"></div> LIVE BROADCAST</div>
+      <div id="wait-msg">⏳ Waiting for admin to start the show...</div>
+    </div>
+    <!-- RIGHT: Ship Illustration -->
+    <div class="hero-right">
+      <!-- Animated Container Ship SVG -->
+      <div class="hero-ship-wrap">
+        <div class="ship-svg-container">
+          <svg viewBox="0 0 520 240" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Water / horizon -->
+            <ellipse cx="260" cy="215" rx="240" ry="22" fill="rgba(30,144,255,.06)"/>
+            <path d="M20 215 Q260 200 500 215" stroke="rgba(30,144,255,.18)" stroke-width="1.5" fill="none"/>
+            <path d="M40 220 Q260 208 480 220" stroke="rgba(30,144,255,.12)" stroke-width="1" fill="none"/>
+
+            <!-- Hull -->
+            <path d="M60 190 L460 190 L490 215 L30 215 Z" fill="#1E90FF"/>
+            <path d="M60 190 L460 190 L490 215 L30 215 Z" fill="url(#hullGrad)" opacity=".4"/>
+
+            <!-- Hull waterline stripe -->
+            <path d="M55 200 L465 200" stroke="#fff" stroke-width="3" opacity=".25"/>
+
+            <!-- Main deck -->
+            <rect x="80" y="170" width="360" height="22" rx="2" fill="#3FA9F5"/>
+
+            <!-- Bridge / superstructure -->
+            <rect x="340" y="110" width="80" height="62" rx="4" fill="#EBF5FF" stroke="#3FA9F5" stroke-width="1.5"/>
+            <rect x="350" y="100" width="60" height="14" rx="3" fill="#1E90FF"/>
+
+            <!-- Bridge windows -->
+            <rect x="350" y="118" width="14" height="10" rx="2" fill="#1E90FF" opacity=".7"/>
+            <rect x="370" y="118" width="14" height="10" rx="2" fill="#1E90FF" opacity=".7"/>
+            <rect x="390" y="118" width="14" height="10" rx="2" fill="#1E90FF" opacity=".7"/>
+            <rect x="350" y="134" width="14" height="10" rx="2" fill="#3FA9F5" opacity=".5"/>
+            <rect x="370" y="134" width="14" height="10" rx="2" fill="#3FA9F5" opacity=".5"/>
+
+            <!-- Funnel -->
+            <rect x="385" y="82" width="20" height="22" rx="3" fill="#1A2B42"/>
+            <rect x="388" y="80" width="14" height="6" rx="2" fill="#111"/>
+            <!-- Smoke puff (subtle) -->
+            <circle cx="395" cy="72" r="8" fill="#9AAFC7" opacity=".25"/>
+            <circle cx="400" cy="62" r="6" fill="#9AAFC7" opacity=".15"/>
+            <circle cx="393" cy="55" r="4" fill="#9AAFC7" opacity=".1"/>
+
+            <!-- Containers Row 1 (back) -->
+            <rect x="90"  y="140" width="52" height="30" rx="3" fill="#3FA9F5"/>
+            <rect x="148" y="140" width="52" height="30" rx="3" fill="#1E90FF"/>
+            <rect x="206" y="140" width="52" height="30" rx="3" fill="#F5C542"/><!-- gold container -->
+            <rect x="264" y="140" width="52" height="30" rx="3" fill="#00BFFF"/>
+            <rect x="322" y="140" width="14" height="30" rx="3" fill="#3FA9F5"/>
+
+            <!-- Container details (lines) -->
+            <line x1="90"  y1="155" x2="142" y2="155" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+            <line x1="148" y1="155" x2="200" y2="155" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+            <line x1="206" y1="155" x2="258" y2="155" stroke="rgba(0,0,0,.1)" stroke-width="1"/>
+            <line x1="264" y1="155" x2="316" y2="155" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+
+            <!-- Containers Row 2 (front, stacked) -->
+            <rect x="100" y="113" width="52" height="28" rx="3" fill="#1E90FF"/>
+            <rect x="158" y="113" width="52" height="28" rx="3" fill="#3FA9F5"/>
+            <rect x="216" y="113" width="52" height="28" rx="3" fill="#00BFFF"/>
+            <rect x="274" y="113" width="52" height="28" rx="3" fill="#1E90FF"/>
+
+            <!-- Bow light -->
+            <circle cx="490" cy="206" r="4" fill="var(--gold)" opacity=".7"/>
+
+            <!-- Crane arm (faint) -->
+            <line x1="160" y1="113" x2="140" y2="70" stroke="#9AAFC7" stroke-width="2" opacity=".4"/>
+            <line x1="140" y1="70" x2="220" y2="70" stroke="#9AAFC7" stroke-width="2" opacity=".4"/>
+
+            <defs>
+              <linearGradient id="hullGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff" stop-opacity=".3"/>
+                <stop offset="100%" stop-color="#000" stop-opacity=".1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <!-- Water ripple lines -->
+        <svg viewBox="0 0 520 40" width="100%" style="margin-top:-8px;opacity:.5" aria-hidden="true">
+          <path d="M0 20 Q130 8 260 20 Q390 32 520 20" stroke="#3FA9F5" stroke-width="1.5" fill="none" opacity=".4"/>
+          <path d="M0 28 Q130 16 260 28 Q390 40 520 28" stroke="#3FA9F5" stroke-width="1" fill="none" opacity=".25"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SPIN SCREEN ══════════ -->
+  <div id="spin-screen" class="screen">
+    <div class="spin-title">Team Assignment</div>
+    <div class="spin-sub">Spin the wheel · Claim your team</div>
+    <div class="wheel-wrap">
+      <div class="wptr"></div>
+      <canvas id="wcanvas" width="400" height="400"></canvas>
+      <div class="whub"></div>
+    </div>
+    <div id="spin-msg">Press SPIN to claim your team!</div>
+    <button class="btn btn-gold btn-lg" id="btn-spin">🎰 Spin the Wheel</button>
+    <div id="spun-msg">✅ Your team is assigned on this device.</div>
+  </div>
+
+  <!-- ══════════ LOBBY SCREEN ══════════ -->
+  <div id="lobby-screen" class="screen">
+    <div class="lobby-title">Teams Ready</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gray-mid);text-transform:uppercase">Waiting for show to begin</div>
+    <div class="tgrid" id="lobby-grid"></div>
+    <div id="lobby-status" style="font-size:11px;font-weight:600;letter-spacing:2px;color:var(--gray-mid)"></div>
+  </div>
+
+  <!-- ══════════ GAME SCREEN ══════════ -->
+  <div id="game-screen" class="screen">
+    <div class="ghdr">
+      <div class="glogo">🏆SUPPLY CHAIN  Auction Show</div>
+      <div class="live-b" style="animation:none"><div class="ldot"></div> LIVE</div>
+      <div id="g-round" style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--blue)">ROUND 1</div>
+    </div>
+    <div class="gann" id="g-ann">Welcome to the Supply Chain Auction Show</div>
+    <div class="gbody">
+      <div class="gmain">
+        <div class="timer-card">
+          <div class="t-lbl">Time Remaining</div>
+          <div class="t-num" id="g-timer">--</div>
+          <div class="t-status" id="g-tstatus">Waiting</div>
+        </div>
+        <div class="qcard" id="qcard">
+          <div class="q-num" id="q-num">Waiting for Question</div>
+          <div class="q-text" id="q-text">Waiting for admin to begin the round...</div>
+          <div id="q-opts-area"></div>
+        </div>
+        <div class="act-banner" id="act-banner">
+          <div><div class="act-lbl">Active Team</div><div class="act-name" id="act-name">—</div></div>
+          <div class="act-st" id="act-st">Waiting</div>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="sbc">
+          <div class="sbc-ttl" style="color:var(--gold-deep)">💰 Auction Bets</div>
+          <div id="g-bets"></div>
+        </div>
+        <div class="sbc">
+          <div class="sbc-ttl" style="color:var(--blue)">🏆 Leaderboard</div>
+          <div id="g-lb"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ WINNER SCREEN ══════════ -->
+  <div id="winner-screen" class="screen">
+    <div class="w-trophy">🏆</div>
+    <div class="w-title">Congratulations · Champion</div>
+    <div class="w-name" id="w-name">—</div>
+    <div class="w-sub">Supply Chain Auction Show Winner</div>
+    <div class="w-money" id="w-money">₹0</div>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

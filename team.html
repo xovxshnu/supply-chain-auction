@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEAM DEVICE · SUPPLY CHAIN AUCTION SHOW</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/team.css">
+</head>
+
+<body>
+  <!-- Minimal betting indicator (replaces cinematic overlay) -->
+  <div id="betting-overlay">
+    <div class="bet-ov-bar">⏳ BETTING IN PROGRESS — Place your bet below</div>
+  </div>
+
+  <div id="phasebar"></div>
+  <div id="ann"></div>
+  <div id="flash"></div>
+
+  <div id="app">
+    <!-- Header -->
+    <div class="hdr">
+      <div>
+        <div class="team-name" id="team-name" style="color:var(--tc)">Loading...</div>
+        <div class="team-stats" id="team-stats">W: 0 · L: 0</div>
+      </div>
+      <div class="team-money" id="team-money">₹—</div>
+    </div>
+
+    <!-- Phase Indicator -->
+    <div class="phase-ind" id="phase-ind">
+      <div class="ph-dot" id="ph-dot"></div>
+      <div class="ph-lbl" id="ph-lbl">Connecting...</div>
+      <div class="ph-sub" id="ph-sub"></div>
+    </div>
+
+    <!-- Timer -->
+    <div class="timer-panel">
+      <div class="t-lbl">Time Remaining</div>
+      <div class="t-num" id="t-num">--</div>
+      <div class="t-status" id="t-status">Waiting</div>
+    </div>
+
+    <!-- Main Content (dynamically rendered) -->
+    <div id="main-content"></div>
+
+
+    <footer class="bottom-footer">
+      <div class="footer-content">
+        <span>Designed by <strong>@codeTocompany</strong></span>
+
+        <div class="footer-icons">
+          <a href="https://instagram.com/code_to_company" target="_blank">📸</a>
+          <a href="email: codetocompany8@gmail.com">📧</a>
+          <a href="tel:8438755662">📞</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="js/team.js"></script>
+</body>
+
+</html>

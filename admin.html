@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADMIN · SUPPLY CHAIN AUCTION SHOW</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+  <div id="phasebar"></div>
+  <div id="notif"></div>
+  <div id="app">
+
+    <!-- ══════════ LOGIN ══════════ -->
+    <div id="login">
+      <div class="lcard">
+        <div class="l-eyebrow">Master Control Panel</div>
+        <div class="l-title">Admin</div>
+        <div class="l-sub">SUPPLY CHAIN Auction Show</div>
+        <label class="lbl" style="margin-bottom:6px;text-align:left">Password</label>
+        <div class="pw-wrap" style="margin-bottom:16px">
+          <input class="inp" type="password" id="pw" placeholder="Enter password"
+            style="text-align:center;letter-spacing:4px">
+          <button type="button" class="pw-toggle" id="pw-toggle" title="Show/Hide Password">👁</button>
+        </div>
+        <button class="btn btn-blue btn-lg" style="width:100%" id="L_btn">🔓 Access Panel</button>
+        <div class="l-err" id="lerr"></div>
+      </div>
+    </div>
+
+    <!-- ══════════ ADMIN PANEL ══════════ -->
+    <div id="admin">
+
+      <!-- Header -->
+      <div class="a-hdr">
+        <div class="a-logo">⚓ SUPPLY CHAIN Auction Show</div>
+        <div style="width:1px;height:20px;background:var(--gray-border)"></div>
+        <div class="phase-badge" id="phase-badge">
+          <div class="pdot" id="pdot"></div><span id="phase-lbl">LOBBY</span>
+        </div>
+        <div style="flex:1"></div>
+        <button class="btn btn-outline btn-sm" id="A_display">📺 Display</button>
+        <button class="btn btn-red btn-sm" id="A_reset">↺ Reset</button>
+      </div>
+
+      <div class="a-body">
+
+        <!-- ══ SIDEBAR ══ -->
+        <div class="aside">
+          <div class="sc">
+            <div class="sc-ttl">⏱ Live Timer</div>
+            <div class="tbig" id="S_timer">--</div>
+            <div
+              style="text-align:center;margin-top:6px;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--gray-mid);text-transform:uppercase"
+              id="S_tstatus">Stopped</div>
+          </div>
+          <div class="sc">
+            <div class="sc-ttl" style="color:var(--blue)">🏆 Leaderboard</div>
+            <div id="S_lb"></div>
+          </div>
+          <div class="sc">
+            <div class="sc-ttl" style="color:var(--gold-deep)">💰 Live Bets</div>
+            <div id="S_bets"></div>
+          </div>
+          <div class="sc">
+            <div class="sc-ttl">❓ Active Question</div>
+            <div id="S_q" style="font-size:12px;font-weight:600;line-height:1.5;color:var(--gray-dark)">None selected
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ MAIN CONTENT ══ -->
+        <div class="amain">
+          <div class="tabs">
+            <button class="tab on" data-t="setup">⚙ Setup</button>
+            <button class="tab" data-t="questions">❓ Questions</button>
+            <button class="tab" data-t="live">🎬 Live</button>
+            <button class="tab" data-t="broadcast">📢 Broadcast</button>
+          </div>
+
+          <!-- SETUP TAB -->
+          <div id="tabp-setup" class="tabp on">
+            <div class="s-head">Pre-Show Setup</div>
+            <div class="mc">
+              <div class="mc-ttl">Team Configuration</div>
+              <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:14px;flex-wrap:wrap">
+                <div><label class="lbl">Team Count (2–10)</label><input class="inp" type="number" id="teamCount" min="2"
+                    max="10" value="4" style="width:80px"></div>
+                <button class="btn btn-blue btn-sm" id="A_gen">Generate</button>
+              </div>
+              <div id="teamInputs"></div>
+              <div style="display:flex;gap:10px;align-items:flex-end;margin-top:10px;flex-wrap:wrap">
+                <div style="flex:1;min-width:160px"><label class="lbl">Set All Money To</label><input class="inp"
+                    type="number" id="allMoney" value="10000"></div>
+                <button class="btn btn-outline btn-sm" id="A_allMoney">Apply</button>
+              </div>
+            </div>
+            <div class="mc">
+              <div class="mc-ttl">Timer Default (5–120s)</div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <input class="inp" type="number" id="timerDef" min="5" max="120" value="30" style="width:90px">
+                <span style="font-size:13px;font-weight:500;color:var(--gray-dark)">seconds per question</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+              <button class="btn btn-green" id="A_save">💾 Save Config</button>
+            </div>
+            <div id="setupMsg"
+              style="font-size:11px;font-weight:600;letter-spacing:1px;min-height:18px;margin-bottom:20px"></div>
+            <div class="mc" style="border-color:rgba(245,197,36,.35);background:rgba(245,197,36,.03)">
+              <div class="mc-ttl" style="color:var(--gold-deep)">Launch Sequence</div>
+              <p style="font-size:14px;font-weight:500;color:var(--gray-dark);margin-bottom:16px;line-height:1.6">Save
+                config first, then START. Teams open <strong style="color:var(--blue)">Betting</strong> to spin and
+                join.</p>
+              <button class="btn btn-gold btn-lg" id="A_start">▶ Start Live Show</button>
+            </div>
+          </div>
+
+          <!-- QUESTIONS TAB -->
+          <div id="tabp-questions" class="tabp">
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px">
+              <div class="s-head" style="margin-bottom:0">Question Bank</div>
+              <button class="btn btn-blue btn-sm" id="A_addQ">+ Add Question</button>
+            </div>
+            <div id="qBank"></div>
+          </div>
+
+          <!-- LIVE TAB -->
+          <div id="tabp-live" class="tabp">
+            <div class="s-head">Live Control</div>
+            <div class="flow">
+              <div class="fstep" style="background:var(--blue-pale);color:var(--blue)">1 Select Q</div>
+              <div class="farrow">→</div>
+              <div class="fstep" style="background:rgba(245,197,36,.1);color:var(--gold-deep)">2 Open Betting</div>
+              <div class="farrow">→</div>
+              <div class="fstep" style="background:var(--gray-bg);color:var(--gray-dark)">3 Teams Bet</div>
+              <div class="farrow">→</div>
+              <div class="fstep" style="background:rgba(239,68,68,.08);color:var(--red)">4 Close &amp; Reveal</div>
+              <div class="farrow">→</div>
+              <div class="fstep" style="background:rgba(34,197,94,.08);color:#16a34a">5 Activate + Timer</div>
+              <div class="farrow">→</div>
+              <div class="fstep" style="background:var(--gray-bg);color:var(--gray-dark)">6 Judge</div>
+            </div>
+            <div class="cgrid">
+              <div class="mc">
+                <div class="mc-ttl">Step 1 · Select Question</div>
+                <select class="inp" id="qSelect" style="margin-bottom:10px">
+                  <option value="-1">— Choose question —</option>
+                </select>
+                <button class="btn btn-blue btn-sm" id="A_setQ">📌 Set Question</button>
+              </div>
+              <div class="mc" style="border-color:rgba(245,197,36,.3)">
+                <div class="mc-ttl" style="color:var(--gold-deep)">Step 2 · Betting</div>
+                <p style="font-size:13px;font-weight:500;color:var(--gray-dark);margin-bottom:12px;line-height:1.5">
+                  Teams see <strong style="color:var(--gold-deep)">question text only</strong> — options hidden until
+                  you close betting.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-gold" id="A_openBet">💰 Open Betting</button>
+                  <button class="btn btn-red" id="A_closeBet">🔒 Close &amp; Reveal</button>
+                </div>
+              </div>
+              <div class="mc" style="border-color:rgba(30,144,255,.2)">
+                <div class="mc-ttl">Step 3 · Timer</div>
+                <input class="inp" type="number" id="timerOvr" placeholder="Override seconds (blank = default)"
+                  style="margin-bottom:12px">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-green btn-sm" id="A_timerStart">▶ Start</button>
+                  <button class="btn btn-red btn-sm" id="A_timerStop">⏹ Stop</button>
+                  <button class="btn btn-outline btn-sm" id="A_timerReset">↺ Reset</button>
+                </div>
+              </div>
+              <div class="mc" style="border-color:rgba(34,197,94,.2)">
+                <div class="mc-ttl" style="color:#16a34a">Step 3 · Activate Team</div>
+                <div id="teamActList"></div>
+              </div>
+            </div>
+            <div class="mc" style="border-color:rgba(239,68,68,.2)">
+              <div class="mc-ttl" style="color:var(--red)">Step 4 · Judge Answer</div>
+              <div class="ans-box" id="ansDisplay">⏳ Waiting for team answer...</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-green" id="A_correct" disabled>✅ Correct — Award Bet</button>
+                <button class="btn btn-red" id="A_wrong" disabled>❌ Wrong — Deduct Bet</button>
+              </div>
+            </div>
+            <div class="mc">
+              <div class="mc-ttl">Game Flow</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-blue" id="A_nextQ">⏭ Next Question</button>
+                <button class="btn btn-gold btn-lg" id="A_endGame">🏆 End Show &amp; Reveal Winner</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BROADCAST TAB -->
+          <div id="tabp-broadcast" class="tabp">
+            <div class="s-head">Broadcast</div>
+            <div class="mc">
+              <div class="mc-ttl">Announcement to All Screens</div>
+              <textarea class="inp" id="annInput" rows="3" placeholder="Type announcement..."
+                style="margin-bottom:12px;resize:vertical"></textarea>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-gold" id="A_annSend">📢 Broadcast</button>
+                <button class="btn btn-ghost btn-sm" id="A_annClear">✕ Clear</button>
+              </div>
+            </div>
+            <div class="mc">
+              <div class="mc-ttl">Quick Messages</div>
+              <div id="quickMsgs" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px"></div>
+            </div>
+            <div class="mc">
+              <div class="mc-ttl">Manual Money Adjustment</div>
+              <div id="moneyAdj"></div>
+            </div>
+            <!-- VIOLATION LOG: shows navigation violations from teams -->
+            <div class="mc" style="border:1.5px solid rgba(220,38,38,.2);background:rgba(254,242,242,.5)">
+              <div class="mc-ttl" style="color:#dc2626">⚠ Navigation Violation Log</div>
+              <div style="font-size:11px;color:#9AAFC7;margin-bottom:8px;font-weight:600">Teams that switch tabs/apps
+                during betting or answering appear here in real-time.</div>
+              <div id="viol-log" style="max-height:200px;overflow-y:auto"></div>
+            </div>
+          </div>
+
+        </div><!-- /amain -->
+      </div><!-- /a-body -->
+
+      <div class="a-foot">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gray-mid);text-transform:uppercase">
+          SUPPLY CHAIN Auction Show · Admin</div>
+        <div style="flex:1"></div>
+        <button class="btn btn-outline btn-sm" id="A_sync">🔄 Sync</button>
+      </div>
+    </div><!-- /admin -->
+
+  </div><!-- /app -->
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>
