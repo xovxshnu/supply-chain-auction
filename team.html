@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEAM DEVICE · LOGISTICS AUCTION SHOW</title>
+<title>TEAM DEVICE · SUPPLY CHAIN AUCTION SHOW</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════
@@ -64,7 +64,9 @@ html,body{width:100%;min-height:100vh;background:var(--gray-bg);color:var(--text
 /* ═══════════════════════════════════════════════
    APP CONTAINER
 ═══════════════════════════════════════════════ */
-#app{position:relative;z-index:10;min-height:100vh;padding:54px 14px 24px;display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto}
+#app{position:relative;z-index:10;min-height:100vh;padding:54px 14px 24px;
+  padding-bottom: 60px;
+display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto}
 
 /* ═══════════════════════════════════════════════
    BUTTONS
@@ -184,6 +186,49 @@ html,body{width:100%;min-height:100vh;background:var(--gray-bg);color:var(--text
 #winner-panel{text-align:center;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#fff;border-radius:var(--radius);border:1px solid var(--gray-border);box-shadow:var(--shadow-sm)}
 .w-trophy{font-size:64px;animation:trophybob 2s ease-in-out infinite}
 @keyframes trophybob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* Footer */
+/* FIXED BOTTOM FOOTER */
+
+.bottom-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #1E90FF;
+  color: #fff;
+  padding: 12px 20px;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  z-index: 1000;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.footer-icons {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-icons a {
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.footer-icons a:hover {
+  transform: scale(1.2);
+  opacity: 0.85;
+}
+
+
 </style>
 </head>
 <body>
@@ -222,6 +267,26 @@ html,body{width:100%;min-height:100vh;background:var(--gray-bg);color:var(--text
 
   <!-- Main Content (dynamically rendered) -->
   <div id="main-content"></div>
+  
+  
+  <footer class="bottom-footer">
+  <div class="footer-content">
+    <span>Designed by <strong>@codeTocompany</strong></span>
+
+    <div class="footer-icons">
+      <a href="https://instagram.com/code_to_company" target="_blank">📷</a>
+      <a href="mailto:codetocompany8@gmail.com">✉️</a>
+      <a href="tel:8438755662">📞</a>
+    </div>
+  </div>
+</footer>
+
+  </div>
+</footer>
+
+  </div>
+</footer>
+
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -485,6 +550,29 @@ function renderMain(st,myTeam,tc){
 
 // ── LIVE TIMER INTERVAL ──────────────────────────
 setInterval(()=>{if(ST&&ST.timerRunning)renderTimer(ST);},350);
+function handleContact(type) {
+  let message = '';
+  let link = '';
+
+  if (type === 'insta') {
+    message = 'Instagram: @code_to_company';
+    link = 'https://instagram.com/code_to_company';
+  }
+
+  if (type === 'mail') {
+    message = 'Email: codetocompany8@gmail.com';
+    link = 'mailto:codetocompany8@gmail.com';
+  }
+
+  if (type === 'phone') {
+    message = 'Phone: 8438755662';
+    link = 'tel:8438755662';
+  }
+
+  alert(message);     // Notify popup
+  window.open(link);  // Open action
+}
+
 </script>
 </body>
 </html>

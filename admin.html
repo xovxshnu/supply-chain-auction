@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADMIN · LOGISTICS AUCTION SHOW</title>
+<title>ADMIN · SUPPLY CHAIN AUCTION SHOW</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════
@@ -188,7 +188,7 @@ html,body{width:100%;min-height:100vh;background:var(--gray-bg);color:var(--text
   <div class="lcard">
     <div class="l-eyebrow">Master Control Panel</div>
     <div class="l-title">Admin</div>
-    <div class="l-sub">Logistics Auction Show</div>
+    <div class="l-sub">SUPPLY CHAIN Auction Show</div>
     <label class="lbl" style="margin-bottom:6px;text-align:left">Password</label>
     <input class="inp" type="password" id="pw" placeholder="Enter password" style="margin-bottom:16px;text-align:center;letter-spacing:4px">
     <button class="btn btn-blue btn-lg" style="width:100%" id="L_btn">🔓 Access Panel</button>
@@ -201,7 +201,7 @@ html,body{width:100%;min-height:100vh;background:var(--gray-bg);color:var(--text
 
   <!-- Header -->
   <div class="a-hdr">
-    <div class="a-logo">⚓ Logistics Auction Show</div>
+    <div class="a-logo">⚓  SUPPLY CHAIN Auction Show</div>
     <div style="width:1px;height:20px;background:var(--gray-border)"></div>
     <div class="phase-badge" id="phase-badge"><div class="pdot" id="pdot"></div><span id="phase-lbl">LOBBY</span></div>
     <div style="flex:1"></div>
@@ -364,7 +364,7 @@ html,body{width:100%;min-height:100vh;background:var(--gray-bg);color:var(--text
   </div><!-- /a-body -->
 
   <div class="a-foot">
-    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gray-mid);text-transform:uppercase">Logistics Auction Show · Admin</div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gray-mid);text-transform:uppercase">SUPPLY CHAIN  Auction Show · Admin</div>
     <div style="flex:1"></div>
     <button class="btn btn-outline btn-sm" id="A_sync">🔄 Sync</button>
   </div>
@@ -462,7 +462,7 @@ function doLogin() {
     document.getElementById('admin').style.display = 'block';
     initAdmin();
   } else {
-    document.getElementById('lerr').textContent = 'Wrong password. Hint: admin123';
+    document.getElementById('lerr').textContent = 'Wrong password';
     setTimeout(function() { document.getElementById('lerr').textContent = ''; }, 3000);
   }
 }
@@ -823,7 +823,7 @@ function renderLivePanel(st) {
 // ═══════════════════════════════════════
 function renderBroadcast() {
   var QM = [
-    ['🎬 Welcome', '🎬 Welcome to the Logistics Auction Show!'],
+    ['🎬 Welcome', '🎬 Welcome to the SUPPLY CHAIN Auction Show!'],
     ['💰 Bet Open', '💰 Betting OPEN — read the question and place your bets!'],
     ['🔒 Reveal', '🔒 Betting closed! Options revealed — answer now!'],
     ['⏱ Timer', '⏱ Timer starting — good luck!'],
@@ -951,7 +951,7 @@ function endGame() {
   if (!confirm('End show and reveal winner?')) return;
   var winner = (ST.teams || []).slice().sort(function(a,b) { return b.money - a.money; })[0];
   upd({phase: 'reveal', winner: winner, timerRunning: false, timerStartedAt: null,
-    announcement: '🏆 ' + winner.name + ' WINS THE LOGISTICS AUCTION SHOW!'});
+    announcement: '🏆 ' + winner.name + ' WINS THE SUPPLY CHAIN AUCTION SHOW!'});
   notif('🏆 ' + winner.name + ' WINS!', 'success');
 }
 
